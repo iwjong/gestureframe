@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Create live camera effects inside a frame formed by two hands."
+    />
+    <meta name="theme-color" content="#101512" />
+    <title>GestureFrame</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#studio">Skip to studio</a>
+
+    <header class="topbar">
+      <div>
+        <h2>GestureFrame</h2>
+      </div>
+      <div class="metrics" aria-label="Runtime metrics">
+        <span id="camera-chip" data-state="off">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="camera-chip-label">Camera off</span>
+        </span>
+        <span><output id="render-rate">0</output> render FPS</span>
+        <span><output id="detect-rate">0</output> detect FPS</span>
+        <span><output id="detect-time">0</output> ms</span>
+        <span><output id="ai-rate">0</output> AI FPS</span>
+      </div>
+    </header>
+
+    <main class="studio" id="studio">
+      <section class="preview-panel" aria-labelledby="preview-title">
+        <h2 class="visually-hidden" id="preview-title">Camera preview</h2>
+        <div class="preview" id="preview" data-camera="off">
+          <video id="camera-video" muted playsinline hidden></video>
+          <canvas id="studio-canvas" width="1280" height="720">
+            Your browser does not support canvas.
+          </canvas>
+          <div class="empty-preview" id="empty-preview">
+            <strong>Camera is off</strong>
+            <span>Select Start camera to begin.</span>
+          </div>
+          <p class="gesture-help" id="gesture-help" hidden>
+            Keep two open hands visible. Point both index fingers and thumbs toward the center.
+          </p>
+          <output class="record-time" id="record-time" hidden>00:00</output>
+        </div>
+      </section>
+
+      <aside class="control-panel" aria-labelledby="controls-title">
+        <div class="panel-heading">
+          <p class="product-label">Controls</p>
+          <h2 id="controls-title">Camera and output</h2>
+        </div>
+
+        <section class="control-group" aria-labelledby="camera-title">
+          <h3 id="camera-title">Camera</h3>
+          <div class="button-row">
+            <button class="button button-primary" id="camera-button" type="button">
+              Start camera
+            </button>
+            <button class="button" id="switch-button" type="button" disabled>
+              Switch camera
+            </button>
+          </div>
+        </section>
+
+        <section class="control-group" aria-labelledby="effect-title">
+          <h3 id="effect-title">Frame effect</h3>
+          <label class="field" for="effect-select">
+            <span>Effect</span>
+            <select id="effect-select">
+              <option value="prism">Prism shift</option>
+              <option value="mono">Monochrome</option>
+              <option value="neon">Neon trace</option>
+              <option value="mosaic">Pixel mosaic</option>
+              <option value="emoji">Emoji drift</option>
+              <option value="image">Image portal</option>
+              <option value="ai">AI diffusion</option>
+            </select>
+          </label>
+
+          <div class="effect-options" id="image-options" hidden>
+            <label class="field" for="image-input">
+              <span>Local image</span>
+              <input id="image-input" type="file" accept="image/*" />
+            </label>
+            <p class="field-note">The image stays in this browser.</p>
+          </div>
+
+          <div class="effect-options" id="ai-options" hidden>
+            <label class="field" for="server-input">
+              <span>GPU server</span>
+              <input
+                id="server-input"
+                type="url"
+                value="http://127.0.0.1:7860"
+                spellcheck="false"
+              />
+            </label>
+            <label class="field" for="prompt-input">
+              <span>Target description</span>
+              <textarea id="prompt-input" rows="3">polished ceramic robot, studio lighting, detailed portrait</textarea>
+            </label>
+            <p class="field-note">Describe the result. Do not describe an edit.</p>
+            <div class="button-row">
+              <button class="button" id="connect-button" type="button" disabled>
+                Connect AI
+              </button>
+              <button class="button" id="prompt-button" type="button" disabled>
+                Apply prompt
+              </button>
+            </div>
+            <p class="inline-status" id="ai-status" role="status" aria-live="polite">
+              AI is disconnected.
+            </p>
+          </div>
+        </section>
+
+        <section class="control-group" aria-labelledby="record-title">
+          <h3 id="record-title">Recording</h3>
+          <button class="button" id="record-button" type="button" disabled>
+            Start recording
+          </button>
+        </section>
+
+        <p class="main-status" id="main-status" role="status" aria-live="polite">
+          Ready. Camera access starts only after you select Start camera.
+        </p>
+
+        <details class="privacy-note">
+          <summary>Privacy details</summary>
+          <ul>
+            <li>Local effects stay on this device.</li>
+            <li>AI mode sends only the active frame crop.</li>
+            <li>Stopping the camera releases every media track.</li>
+          </ul>
+        </details>
+      </aside>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
